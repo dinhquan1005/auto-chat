@@ -9,7 +9,7 @@ intents.message_content = True
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 # 1. Tự động nhắn tin theo định kỳ (ví dụ: mỗi 1 tiếng)
-@tasks.loop(hours=1.0)
+@tasks.loop(seconds=10) 
 async def auto_message():
     channel = bot.get_channel(1467409024457904130) # Thay bằng ID kênh của bạn
     if channel:
